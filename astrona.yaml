@@ -122,7 +122,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: man-pages
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Find a sort option and a command name with the built-in help only, and use the option to sort
       a file.
