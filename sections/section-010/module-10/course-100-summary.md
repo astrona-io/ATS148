@@ -6,7 +6,7 @@ A Linux distribution packs the kernel with a shell, the everyday tools and a pac
 
 A running system tells you what it is. `cat /etc/os-release` shows the distribution and its version, and `uname -r` shows the kernel release.
 
-Linux runs most servers and cloud virtual machines, and it runs under every Linux container: containers share the kernel of their host, which keeps them apart with namespaces and control groups. Every node of a Kubernetes cluster that runs Linux containers is a Linux machine, which is why Linux skills come first for cloud native work.
+Linux runs most servers and cloud virtual machines, and it runs under every Linux container: containers share the kernel of their host, which keeps them apart with namespaces and control groups. Every node of a Kubernetes cluster that runs Linux containers is a Linux machine, which is why Linux skills come first for Cloud Native work.
 
 - Kernel: controls the hardware and runs programs.
 - Distribution: kernel plus tools, shell and package manager.

@@ -77,7 +77,7 @@ Type `c` and press Tab again. Now only one folder fits, and `bash` writes `canbe
 On Ubuntu, the package `bash-completion` teaches `bash` to complete options and arguments of many commands too, such as the subcommands of `systemctl`.
 
 > [!TIP]
-> **Why this matters for cloud native:** Kubernetes names are long: a pod is often called something like `web-7d9c5b6f4-x2kqp`. With `kubectl` completion turned on, Tab finishes these names for you. The history lets you repeat a long `kubectl` or `docker` command with one change, instead of typing it again.
+> **Why this matters for Cloud Native:** Kubernetes names are long: a pod is often called something like `web-7d9c5b6f4-x2kqp`. With `kubectl` completion turned on, Tab finishes these names for you. The history lets you repeat a long `kubectl` or `docker` command with one change, instead of typing it again.
 
 You now know how to list and search the history, run an earlier command again and let `bash` finish long names. Both save time and prevent typing mistakes.
 

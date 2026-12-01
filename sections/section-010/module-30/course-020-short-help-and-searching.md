@@ -93,7 +93,7 @@ The drawing compares the three kinds of help and when to use each one.
 These commands only read information, so there is nothing to undo.
 
 > [!TIP]
-> **Why this matters for cloud native:** Cloud native tools follow the same habits. `kubectl --help`, `docker --help` and `helm --help` print short help, and `kubectl explain` describes the fields of a Kubernetes object. When you meet a new tool, `--help` is the first thing to try.
+> **Why this matters for Cloud Native:** Cloud Native tools follow the same habits. `kubectl --help`, `docker --help` and `helm --help` print short help, and `kubectl explain` describes the fields of a Kubernetes object. When you meet a new tool, `--help` is the first thing to try.
 
 You now have a fast path for every question: `--help` for a quick look at the options, `help` for shell built-ins, `type` to see what a name is, `whatis` for a one-line description, and `apropos` when you do not know the name yet.
 

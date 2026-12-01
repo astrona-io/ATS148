@@ -57,7 +57,7 @@ bash
 Starting `bash` from `sh` runs a new shell inside the old one. To go back, type `exit`: `bash` ends and you are back in `sh`. Typing `exit` in the first shell closes the session.
 
 > [!TIP]
-> **Why this matters for cloud native:** Many container images have no `bash`, only `sh`. When you open a shell in a container, for example with `kubectl exec -it <pod> -- sh`, you often land in a plain `sh` without history or completion. If `bash` exists in the image, type `bash` to get it; if not, the commands of this course still work, but the shortcuts do not.
+> **Why this matters for Cloud Native:** Many container images have no `bash`, only `sh`. When you open a shell in a container, for example with `kubectl exec -it <pod> -- sh`, you often land in a plain `sh` without history or completion. If `bash` exists in the image, type `bash` to get it; if not, the commands of this course still work, but the shortcuts do not.
 
 You now know that the terminal shows the text and the shell runs the commands. You can read the prompt, check your shell with `echo $0`, start `bash` and leave it with `exit`.
 

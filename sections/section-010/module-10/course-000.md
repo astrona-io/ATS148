@@ -2,7 +2,7 @@
 
 You hear the word Linux in many places: on servers, in containers, on phones and in every guide about Kubernetes. Before you type your first command, it helps to know what Linux actually is, and why there are so many different "Linuxes" with names such as Ubuntu, Debian and Fedora.
 
-This module explains the two parts of every Linux system: the kernel and the distribution. It then shows where Linux runs today and why a cloud native engineer meets it every day, even when they never install it on their own laptop.
+This module explains the two parts of every Linux system: the kernel and the distribution. It then shows where Linux runs today and why a Cloud Native engineer meets it every day, even when they never install it on their own laptop.
 
 ## What you will learn
 
