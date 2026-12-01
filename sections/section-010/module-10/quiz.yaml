@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats148-010-01
+course_id: ATS148
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: What Is Linux?
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats148-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what the Linux kernel does.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-kernel-and-the-distribution.md
+  prompt: What is the job of the Linux kernel?
+  options:
+  - id: a
+    text: It controls the hardware and gives programs processor time and memory.
+    explanation: Correct. The kernel is the only program that talks to the hardware directly.
+  - id: b
+    text: It draws the desktop and the windows on the screen.
+    explanation: A desktop is a separate program. Most servers have no desktop at all.
+  - id: c
+    text: It installs and updates software packages.
+    explanation: That is the job of the package manager, such as `apt` or `dnf`.
+  - id: d
+    text: It reads the commands you type and runs them.
+    explanation: That is the job of the shell, such as `bash`.
+  correct_option: a
+  explanation: The kernel starts first, controls the hardware and shares the processor and the memory between programs.
+- id: ats148-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a Linux distribution is.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-kernel-and-the-distribution.md
+  prompt: What is a Linux distribution?
+  options:
+  - id: a
+    text: A different kernel that each company writes on its own.
+    explanation: Distributions share the same Linux kernel. They differ in the tools and settings around it.
+  - id: b
+    text: A complete operating system made of the Linux kernel plus a shell, tools and a package manager.
+    explanation: Correct. Ubuntu, Debian and Fedora are examples.
+  - id: c
+    text: A copy of Linux that runs only inside containers.
+    explanation: Distributions run on servers, laptops and virtual machines too.
+  - id: d
+    text: The source code of the Linux kernel.
+    explanation: The kernel source is only one part. A distribution packs the kernel with many other programs.
+  correct_option: b
+  explanation: A distribution is the kernel plus the programs around it, tested and shipped as one product.
+- id: ats148-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the distribution of a running system.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-kernel-and-the-distribution.md
+  prompt: Which command shows the name and the version of the distribution?
+  options:
+  - id: a
+    text: '`uname -r`'
+    explanation: That prints the kernel release, not the distribution.
+  - id: b
+    text: '`cat /etc/os-release`'
+    explanation: Correct. The file holds `ID`, `VERSION_ID` and other details of the distribution.
+  - id: c
+    text: '`ls /etc`'
+    explanation: That lists the configuration files but does not say which distribution it is.
+  - id: d
+    text: '`cat /etc/hostname`'
+    explanation: That file holds the name of the computer.
+  correct_option: b
+  explanation: Every modern distribution describes itself in `/etc/os-release`.
+- id: ats148-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the kernel release of a running system.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-kernel-and-the-distribution.md
+  prompt: You run `uname -r` on an Ubuntu 24.04 server and see `6.8.0-...-generic`. What does `6.8.0` tell you?
+  options:
+  - id: a
+    text: The version of Ubuntu.
+    explanation: The Ubuntu version is 24.04 and is in `/etc/os-release`.
+  - id: b
+    text: The version of the Linux kernel.
+    explanation: Correct. `-r` asks `uname` for the kernel release.
+  - id: c
+    text: The version of the shell.
+    explanation: '`uname` does not report the shell.'
+  - id: d
+    text: The number of processors.
+    explanation: '`uname -r` does not count processors.'
+  correct_option: b
+  explanation: '`uname -r` prints the kernel release. The distribution version is a different number.'
+- id: ats148-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the package manager of common distributions.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-kernel-and-the-distribution.md
+  prompt: '`/etc/os-release` on a server shows `ID="rhel"` and `ID_LIKE="fedora"`. Which package manager does it use?'
+  options:
+  - id: a
+    text: '`apt`'
+    explanation: '`apt` belongs to Debian and Ubuntu.'
+  - id: b
+    text: '`apk`'
+    explanation: '`apk` belongs to Alpine Linux.'
+  - id: c
+    text: '`dnf`'
+    explanation: Correct. Fedora and Red Hat Enterprise Linux use `dnf`.
+  - id: d
+    text: Every distribution uses the same package manager.
+    explanation: Each distribution family chooses its own package manager.
+  correct_option: c
+  explanation: Fedora, RHEL, Rocky Linux and AlmaLinux use `dnf`; Debian and Ubuntu use `apt`.
+- id: ats148-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how containers use the Linux kernel.
+  source_readings:
+  - sections/section-010/module-10/course-020-where-linux-runs.md
+  prompt: Which kernel does a container based on an Ubuntu image run on?
+  options:
+  - id: a
+    text: An Ubuntu kernel stored inside the image.
+    explanation: A container image holds files and programs, but no kernel.
+  - id: b
+    text: The Linux kernel of the host it runs on.
+    explanation: Correct. Every container on a host shares the host kernel.
+  - id: c
+    text: A small kernel that the container runtime downloads for each container.
+    explanation: No kernel is downloaded. The container is a process on the host kernel.
+  - id: d
+    text: No kernel at all.
+    explanation: Every program needs a kernel. A container uses the kernel of its host.
+  correct_option: b
+  explanation: Containers share the Linux kernel of their host, which keeps them apart with namespaces and control groups.
+- id: ats148-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the kernel features that keep containers apart.
+  source_readings:
+  - sections/section-010/module-10/course-020-where-linux-runs.md
+  prompt: Which Linux kernel features give a container its own view of the system and limit its processor time and memory?
+  options:
+  - id: a
+    text: Namespaces and control groups (cgroups).
+    explanation: Correct. Namespaces give each container its own view; cgroups limit its resources.
+  - id: b
+    text: Packages and repositories.
+    explanation: Those are about installing software, not about running containers.
+  - id: c
+    text: Users and passwords.
+    explanation: Users control who may do what, but they do not create a separate view of the system.
+  - id: d
+    text: The shell history and Tab completion.
+    explanation: Those are shell features for people who type commands.
+  correct_option: a
+  explanation: Namespaces and cgroups are Linux kernel features, which is why Linux containers need a Linux kernel.
+- id: ats148-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the places where Linux runs.
+  source_readings:
+  - sections/section-010/module-10/course-020-where-linux-runs.md
+  prompt: What is a node in a Kubernetes cluster that runs Linux containers?
+  options:
+  - id: a
+    text: A container image stored in a registry.
+    explanation: An image is a package of files, not a computer.
+  - id: b
+    text: A Linux machine with a container runtime and the kubelet.
+    explanation: Correct. Each node is a Linux server, physical or virtual.
+  - id: c
+    text: A program on your laptop that draws the cluster.
+    explanation: A node is a computer in the cluster.
+  - id: d
+    text: A special kernel made only for Kubernetes.
+    explanation: Nodes run normal Linux distributions with the normal Linux kernel.
+  correct_option: b
+  explanation: Every Kubernetes node that runs Linux containers is a Linux machine, so Linux skills apply directly.

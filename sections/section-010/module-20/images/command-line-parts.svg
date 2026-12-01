@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="820" height="220" role="img" aria-labelledby="title desc">
+  <title id="title">The parts of a command line</title>
+  <desc id="desc">The command line ls -l /etc split into three parts. ls is the command, the program to run. -l is an option, which changes how the command works. /etc is an argument, which names what the command works on.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 22px; font-weight: 600; }
+    .strong { font-weight: 600; }
+  </style>
+  <rect class="ok" x="120" y="30" width="140" height="60" rx="8"/>
+  <text class="code" x="190" y="68" text-anchor="middle">ls</text>
+  <rect class="ask" x="300" y="30" width="140" height="60" rx="8"/>
+  <text class="code" x="370" y="68" text-anchor="middle">-l</text>
+  <rect class="box" x="480" y="30" width="220" height="60" rx="8"/>
+  <text class="code" x="590" y="68" text-anchor="middle">/etc</text>
+  <text class="strong" x="190" y="125" text-anchor="middle">command</text>
+  <text x="190" y="149" text-anchor="middle">the program to run</text>
+  <text class="strong" x="370" y="125" text-anchor="middle">option</text>
+  <text x="370" y="149" text-anchor="middle">changes how it works</text>
+  <text x="370" y="173" text-anchor="middle">starts with - or --</text>
+  <text class="strong" x="590" y="125" text-anchor="middle">argument</text>
+  <text x="590" y="149" text-anchor="middle">what it works on,</text>
+  <text x="590" y="173" text-anchor="middle">often a file or folder</text>
+</svg>

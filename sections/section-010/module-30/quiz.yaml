@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats148-010-03
+course_id: ATS148
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Getting Help
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats148-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Open and leave a manual page.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages.md
+  prompt: You opened `man ls` and want to go back to the shell. Which key do you press?
+  options:
+  - id: a
+    text: '`q`'
+    explanation: Correct. `q` quits the pager `less`.
+  - id: b
+    text: Ctrl+C
+    explanation: Ctrl+C does not close `less`.
+  - id: c
+    text: '`/`'
+    explanation: '`/` starts a search.'
+  - id: d
+    text: '`G`'
+    explanation: '`G` jumps to the end of the page.'
+  correct_option: a
+  explanation: Manual pages open in `less`, and `q` leaves it.
+- id: ats148-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Search a manual page.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages.md
+  prompt: In an open manual page, how do you jump to the first place that mentions `recursive`?
+  options:
+  - id: a
+    text: Type `/recursive` and press Enter.
+    explanation: Correct. `n` then jumps to the next match.
+  - id: b
+    text: Type `grep recursive` and press Enter.
+    explanation: The pager is not a shell; `grep` does not run there.
+  - id: c
+    text: Press Tab twice.
+    explanation: Tab completion is a shell feature, not a pager search.
+  - id: d
+    text: Type `?help` and press Enter.
+    explanation: '`?` searches backwards, and for the word `help`.'
+  correct_option: a
+  explanation: In `less`, `/` searches forward and `n` repeats the search.
+- id: ats148-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Pick a manual section by number.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages.md
+  prompt: You want the manual page that describes the format of the file `/etc/passwd`, not the `passwd` command. Which command opens it?
+  options:
+  - id: a
+    text: '`man passwd`'
+    explanation: That opens section 1, the command.
+  - id: b
+    text: '`man 5 passwd`'
+    explanation: Correct. Section 5 holds file formats.
+  - id: c
+    text: '`man 8 passwd`'
+    explanation: Section 8 holds administration commands.
+  - id: d
+    text: '`passwd --help`'
+    explanation: That prints the options of the command.
+  correct_option: b
+  explanation: Put the section number before the name to choose the section.
+- id: ats148-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the SYNOPSIS of a manual page.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages.md
+  prompt: The SYNOPSIS of a page reads `ls [OPTION]... [FILE]...`. What do the square brackets mean?
+  options:
+  - id: a
+    text: The parts are optional.
+    explanation: Correct. `...` adds that you may give more than one.
+  - id: b
+    text: You must type the brackets.
+    explanation: The brackets are notation, not part of the command.
+  - id: c
+    text: The parts need administrator rights.
+    explanation: Brackets say nothing about rights.
+  - id: d
+    text: The parts are shell built-ins.
+    explanation: Brackets say nothing about built-ins.
+  correct_option: a
+  explanation: In a SYNOPSIS, square brackets mark optional parts and `...` means one or more.
+- id: ats148-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Print the short help of a command.
+  source_readings:
+  - sections/section-010/module-30/course-020-short-help-and-searching.md
+  prompt: Which command prints only the lines of the short help of `cp` that contain the word `recursive`?
+  options:
+  - id: a
+    text: '`man cp recursive`'
+    explanation: That opens the page `cp` and then looks for a page named `recursive`.
+  - id: b
+    text: '`cp --help | grep recursive`'
+    explanation: Correct. The pipe sends the short help into `grep`.
+  - id: c
+    text: '`help cp recursive`'
+    explanation: '`help` knows only shell built-ins, and `cp` is a program.'
+  - id: d
+    text: '`apropos cp --help`'
+    explanation: '`apropos` searches descriptions; it does not print help.'
+  correct_option: b
+  explanation: '`--help` prints the short help, and `| grep <word>` keeps the matching lines.'
+- id: ats148-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell a program from a shell built-in.
+  source_readings:
+  - sections/section-010/module-30/course-020-short-help-and-searching.md
+  prompt: '`man cd` prints `No manual entry for cd`. `type cd` prints `cd is a shell builtin`. How do you read the help of `cd`?'
+  options:
+  - id: a
+    text: '`help cd`'
+    explanation: Correct. `help` prints the help of `bash` built-ins.
+  - id: b
+    text: '`man 8 cd`'
+    explanation: Built-ins have no manual page of their own in any section.
+  - id: c
+    text: '`apropos cd --full`'
+    explanation: '`apropos` has no such option and does not print help.'
+  - id: d
+    text: Reinstall `cd`.
+    explanation: '`cd` is part of the shell, not a separate program.'
+  correct_option: a
+  explanation: Shell built-ins are documented by the shell; in `bash`, use `help <name>`.
+- id: ats148-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find a command with apropos.
+  source_readings:
+  - sections/section-010/module-30/course-020-short-help-and-searching.md
+  prompt: You need a command that shows the first lines of a file, but you do not know its name. Which command helps you find it?
+  options:
+  - id: a
+    text: '`apropos "first part"`'
+    explanation: Correct. It lists `head (1) - output the first part of files`.
+  - id: b
+    text: '`whatis "first part"`'
+    explanation: '`whatis` needs the name of a page, not a description.'
+  - id: c
+    text: '`type first`'
+    explanation: '`type` tells what an existing name is.'
+  - id: d
+    text: '`help first`'
+    explanation: '`help` knows only shell built-ins.'
+  correct_option: a
+  explanation: '`apropos` (or `man -k`) searches the one-line descriptions of all manual pages.'
+- id: ats148-010-03-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe a command with whatis.
+  source_readings:
+  - sections/section-010/module-30/course-020-short-help-and-searching.md
+  prompt: What does `whatis passwd` print?
+  options:
+  - id: a
+    text: The full manual page of `passwd`.
+    explanation: '`man passwd` does that.'
+  - id: b
+    text: The one-line description of every manual page named `passwd`, with its section.
+    explanation: Correct. It prints `passwd (1)` and `passwd (5)`.
+  - id: c
+    text: The password of the current user.
+    explanation: No command prints a password.
+  - id: d
+    text: Every page that mentions the word `passwd`.
+    explanation: That is closer to `apropos passwd`.
+  correct_option: b
+  explanation: '`whatis` prints the NAME line of the pages with that exact name.'

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">The terminal and the shell</title>
+  <desc id="desc">You type ls -a. The terminal sends the keys to the shell, bash. The shell starts the program ls. The output of ls goes back through the terminal to the screen.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="box" x="20" y="40" width="170" height="130" rx="8"/>
+  <text class="strong" x="105" y="70" text-anchor="middle">You</text>
+  <text x="105" y="98" text-anchor="middle">type</text>
+  <text class="code" x="105" y="122" text-anchor="middle">ls -a</text>
+  <text x="105" y="146" text-anchor="middle">and press Enter</text>
+  <rect class="ask" x="230" y="40" width="170" height="130" rx="8"/>
+  <text class="strong" x="315" y="70" text-anchor="middle">Terminal</text>
+  <text x="315" y="98" text-anchor="middle">shows the text,</text>
+  <text x="315" y="122" text-anchor="middle">reads the keys</text>
+  <rect class="ok" x="440" y="40" width="170" height="130" rx="8"/>
+  <text class="strong" x="525" y="70" text-anchor="middle">Shell</text>
+  <text class="code" x="525" y="98" text-anchor="middle">bash</text>
+  <text x="525" y="122" text-anchor="middle">reads the line,</text>
+  <text x="525" y="146" text-anchor="middle">starts the program</text>
+  <rect class="box" x="650" y="40" width="150" height="130" rx="8"/>
+  <text class="strong" x="725" y="70" text-anchor="middle">Program</text>
+  <text class="code" x="725" y="98" text-anchor="middle">ls</text>
+  <text x="725" y="122" text-anchor="middle">does the work,</text>
+  <text x="725" y="146" text-anchor="middle">prints output</text>
+  <path class="arrow" d="M190,85 L228,85"/>
+  <path class="arrow" d="M400,85 L438,85"/>
+  <path class="arrow" d="M610,85 L648,85"/>
+  <path class="arrow" d="M725,170 L725,210 L315,210 L315,172"/>
+  <text x="520" y="230" text-anchor="middle">the output goes back to the terminal</text>
+</svg>
