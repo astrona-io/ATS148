@@ -26,9 +26,8 @@ Kubernetes is a system that runs containers on a group of computers and keeps th
 
 When a container in a cluster misbehaves, you often end up on a node or inside a container with a shell, reading files, looking at processes and checking logs. These are exactly the Linux skills this course teaches.
 
-## Why this matters for cloud native
-
-Cloud native software is built to run in containers on platforms such as Kubernetes. Every one of those layers is Linux: the container image holds Linux tools and files, the container runs on a Linux kernel, and the node is a Linux server. A command such as `cat /etc/os-release` works inside a container just as it works on your playground, and it is often the first command people run to learn which distribution an image is built on.
+> [!TIP]
+> **Why this matters for cloud native:** Cloud native software is built to run in containers on platforms such as Kubernetes. Every one of those layers is Linux: the container image holds Linux tools and files, the container runs on a Linux kernel, and the node is a Linux server. A command such as `cat /etc/os-release` works inside a container just as it works on your playground, and it is often the first command people run to learn which distribution an image is built on.
 
 > [!NOTE]
 > Windows containers also exist. They need a Windows host and are much less common. In this course, "container" always means a Linux container.
