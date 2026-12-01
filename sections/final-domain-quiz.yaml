@@ -1,0 +1,233 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats148-final
+course_id: ATS148
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats148-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what the Linux kernel and a distribution are.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-kernel-and-the-distribution.md
+  prompt: Ubuntu and Fedora both run the Linux kernel. What is the main difference between them?
+  options:
+  - id: a
+    text: They are different distributions, with different package managers and default settings around the same kernel.
+    explanation: Correct. Ubuntu uses `apt`, Fedora uses `dnf`.
+  - id: b
+    text: Only Ubuntu is real Linux.
+    explanation: Both run the Linux kernel, so both are Linux.
+  - id: c
+    text: Fedora runs only in containers.
+    explanation: Fedora runs on servers, laptops and virtual machines.
+  - id: d
+    text: Their shells understand completely different commands.
+    explanation: Both use `bash` by default, and most commands are the same.
+  correct_option: a
+  explanation: A distribution is the kernel plus a chosen set of tools, a package manager and settings.
+- id: ats148-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the distribution and kernel of a running system.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-kernel-and-the-distribution.md
+  prompt: A guide asks you to check which distribution a container image is built on. Which command do you run inside the container?
+  options:
+  - id: a
+    text: '`uname -r`'
+    explanation: Inside a container, that prints the kernel of the host, not the distribution of the image.
+  - id: b
+    text: '`cat /etc/os-release`'
+    explanation: Correct. The image carries its own `/etc/os-release`.
+  - id: c
+    text: '`history`'
+    explanation: That lists earlier commands.
+  - id: d
+    text: '`echo $0`'
+    explanation: That prints the name of the shell.
+  correct_option: b
+  explanation: '`/etc/os-release` belongs to the files of the image; the kernel always comes from the host.'
+- id: ats148-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why Linux matters for containers and Kubernetes.
+  source_readings:
+  - sections/section-010/module-10/course-020-where-linux-runs.md
+  prompt: Why does Docker Desktop on macOS start a small Linux virtual machine in the background?
+  options:
+  - id: a
+    text: Linux containers need a Linux kernel, and macOS does not have one.
+    explanation: Correct. Containers share the kernel of the system they run on.
+  - id: b
+    text: To store container images in the cloud.
+    explanation: The virtual machine runs locally to provide a Linux kernel.
+  - id: c
+    text: Because macOS has no terminal.
+    explanation: macOS has a terminal; it lacks a Linux kernel.
+  - id: d
+    text: To run Kubernetes nodes on Windows.
+    explanation: The question is about macOS, and the reason is the kernel.
+  correct_option: a
+  explanation: Containers use namespaces and cgroups of a Linux kernel, so they need one underneath.
+- id: ats148-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell the terminal and the shell apart.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-terminal-and-the-shell.md
+  prompt: You change the font size of your terminal window. Which program did you change a setting of?
+  options:
+  - id: a
+    text: The terminal
+    explanation: Correct. The terminal draws the text on the screen.
+  - id: b
+    text: The shell
+    explanation: The shell runs commands; it does not draw text.
+  - id: c
+    text: The kernel
+    explanation: The kernel does not draw the terminal window.
+  - id: d
+    text: '`bash` history'
+    explanation: The history stores commands, not display settings.
+  correct_option: a
+  explanation: The terminal shows the text and reads the keys; the shell runs the commands.
+- id: ats148-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Start bash from sh.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-terminal-and-the-shell.md
+  prompt: 'Your prompt is a plain `$` and `history` prints `history: not found`. What is the most likely reason?'
+  options:
+  - id: a
+    text: You are in `sh`, which has no history. Type `bash`.
+    explanation: Correct. `history` is a `bash` built-in.
+  - id: b
+    text: The history file was deleted.
+    explanation: In `bash`, an empty history still runs the `history` command.
+  - id: c
+    text: You are logged in as `root`.
+    explanation: '`root` gets a `#` prompt and still has `history` in `bash`.'
+  - id: d
+    text: The kernel is too old.
+    explanation: The kernel has nothing to do with shell history.
+  correct_option: a
+  explanation: '`sh` (on Ubuntu, `dash`) has no history; `bash` has.'
+- id: ats148-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Split a command into its name, options and arguments.
+  source_readings:
+  - sections/section-010/module-20/course-020-commands-options-and-arguments.md
+  prompt: In `cp -r --verbose photos backup`, how many options are there?
+  options:
+  - id: a
+    text: One
+    explanation: '`--verbose` is an option too.'
+  - id: b
+    text: Two
+    explanation: Correct. `-r` and `--verbose`; `photos` and `backup` are arguments.
+  - id: c
+    text: Three
+    explanation: '`cp` is the command, not an option.'
+  - id: d
+    text: Four
+    explanation: '`photos` and `backup` do not start with a dash.'
+  correct_option: b
+  explanation: Options start with `-` or `--`; the other words after the command are arguments.
+- id: ats148-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Search and repeat commands from the history.
+  source_readings:
+  - sections/section-010/module-20/course-030-history-and-tab-completion.md
+  prompt: You ran a long `rsync` command yesterday. What is the quickest safe way to find it and read it before running it again?
+  options:
+  - id: a
+    text: Press Ctrl+R, type `rsync` and read the match before pressing Enter.
+    explanation: Correct. The match shows the whole line, and nothing runs until Enter.
+  - id: b
+    text: Type `!rsync` and hope it is the right one.
+    explanation: That runs the newest match at once, without a chance to read it first.
+  - id: c
+    text: Press Tab twice.
+    explanation: Tab completes names; it does not search the history.
+  - id: d
+    text: Run `man rsync`.
+    explanation: The manual page explains `rsync`; it does not hold your command.
+  correct_option: a
+  explanation: Ctrl+R searches the history as you type and lets you check the line first.
+- id: ats148-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Search a manual page for an option.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages.md
+  prompt: '`man df` is open. You want the option that prints sizes like `1K 234M 2G`. What do you do?'
+  options:
+  - id: a
+    text: Type `/human` and press Enter, then `n` until you find the option.
+    explanation: Correct. The option is named "human-readable" in most tools.
+  - id: b
+    text: Press `q` and run `df human`.
+    explanation: '`human` is not an option; `df` reads it as a file name.'
+  - id: c
+    text: Run `apropos df` in the pager.
+    explanation: The pager does not run commands.
+  - id: d
+    text: Press Ctrl+R and type `human`.
+    explanation: Ctrl+R searches the shell history, not the manual page.
+  correct_option: a
+  explanation: Search the page with `/`, jump with `n`, and leave with `q` before you run the command.
+- id: ats148-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose the right kind of help.
+  source_readings:
+  - sections/section-010/module-30/course-020-short-help-and-searching.md
+  prompt: Which command lists every manual page whose one-line description mentions `compress`?
+  options:
+  - id: a
+    text: '`man compress`'
+    explanation: That opens a page named `compress`, if there is one.
+  - id: b
+    text: '`whatis compress`'
+    explanation: '`whatis` describes the page with that exact name.'
+  - id: c
+    text: '`apropos compress`'
+    explanation: Correct. `apropos` searches all the descriptions.
+  - id: d
+    text: '`help compress`'
+    explanation: '`help` knows only shell built-ins.'
+  correct_option: c
+  explanation: '`apropos` (or `man -k`) searches descriptions; `whatis` describes one known name.'
+- id: ats148-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a program from a shell built-in.
+  source_readings:
+  - sections/section-010/module-30/course-020-short-help-and-searching.md
+  prompt: '`type history` prints `history is a shell builtin`. What follows from that?'
+  options:
+  - id: a
+    text: Its help comes from `help history`, and it exists only in shells that build it in.
+    explanation: Correct. That is why `sh` on Ubuntu has no `history`.
+  - id: b
+    text: It is a program in `/usr/bin` with its own manual page.
+    explanation: A program would be shown as `history is /usr/bin/history`.
+  - id: c
+    text: Only `root` may run it.
+    explanation: Built-ins are open to every user.
+  - id: d
+    text: It is part of the kernel.
+    explanation: Built-ins are part of the shell, not the kernel.
+  correct_option: a
+  explanation: Built-ins live inside the shell, so `help` documents them and another shell may lack them.

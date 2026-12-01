@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Three kinds of built-in help</title>
+  <desc id="desc">Three boxes. man ls opens the full manual page with NAME, SYNOPSIS, DESCRIPTION and SEE ALSO in the pager. ls --help prints a short option list in the terminal. apropos "first part" searches the one-line descriptions of all manual pages and finds head.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <rect class="ok" x="20" y="30" width="250" height="220" rx="8"/>
+  <text class="code strong" x="145" y="58" text-anchor="middle">man ls</text>
+  <text x="145" y="82" text-anchor="middle">Full manual page</text>
+  <text class="code" x="50" y="114">NAME</text>
+  <text class="code" x="50" y="136">SYNOPSIS</text>
+  <text class="code" x="50" y="158">DESCRIPTION</text>
+  <text class="code" x="50" y="180">SEE ALSO</text>
+  <text x="145" y="214" text-anchor="middle">opens in the pager</text>
+  <text x="145" y="236" text-anchor="middle"><tspan class="code">/</tspan> search, <tspan class="code">q</tspan> quit</text>
+  <rect class="box" x="285" y="30" width="250" height="220" rx="8"/>
+  <text class="code strong" x="410" y="58" text-anchor="middle">ls --help</text>
+  <text x="410" y="82" text-anchor="middle">Short option list</text>
+  <text class="code" x="310" y="114">-a, --all</text>
+  <text class="code" x="310" y="136">-h, --human-readable</text>
+  <text class="code" x="310" y="158">-l</text>
+  <text class="code" x="310" y="180">...</text>
+  <text x="410" y="214" text-anchor="middle">prints in the terminal</text>
+  <text x="410" y="236" text-anchor="middle">one line per option</text>
+  <rect class="ask" x="550" y="30" width="250" height="220" rx="8"/>
+  <text class="code strong" x="675" y="58" text-anchor="middle">apropos "first part"</text>
+  <text x="675" y="82" text-anchor="middle">Find the command</text>
+  <text x="675" y="114" text-anchor="middle">searches the NAME line</text>
+  <text x="675" y="136" text-anchor="middle">of every manual page</text>
+  <text class="code" x="675" y="170" text-anchor="middle">head (1) - output</text>
+  <text class="code" x="675" y="190" text-anchor="middle">the first part of files</text>
+  <text x="675" y="236" text-anchor="middle">same as <tspan class="code">man -k</tspan></text>
+  <text class="label" x="20" y="285">All three come with the system, so they match the version you run.</text>
+</svg>

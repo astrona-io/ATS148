@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">The kernel and the distribution</title>
+  <desc id="desc">Four layers. At the top, your programs, such as nginx and python3. Below them, the distribution: the shell bash, the tools ls, cp and cat, and the package manager apt or dnf. Below that, the Linux kernel, which runs programs, gives out memory and handles files and the network. At the bottom, the hardware: processor, memory, disks and network card. Programs reach the hardware only through the kernel, with system calls.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .hw { fill: #e8eef8; stroke: #3b5b8c; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="box" x="20" y="20" width="560" height="50" rx="8"/>
+  <text class="strong" x="40" y="50">Your programs</text>
+  <text class="code" x="230" y="50">nginx   python3   your application</text>
+  <rect class="ask" x="20" y="90" width="560" height="70" rx="8"/>
+  <text class="strong" x="40" y="118">Distribution tools</text>
+  <text class="code" x="230" y="118">bash   ls   cp   cat   grep</text>
+  <text x="230" y="142">package manager: <tspan class="code">apt</tspan> or <tspan class="code">dnf</tspan></text>
+  <rect class="ok" x="20" y="180" width="560" height="60" rx="8"/>
+  <text class="strong" x="40" y="207">Linux kernel</text>
+  <text x="230" y="207">runs programs, gives out memory,</text>
+  <text x="230" y="227">handles files, disks and the network</text>
+  <rect class="hw" x="20" y="260" width="560" height="50" rx="8"/>
+  <text class="strong" x="40" y="290">Hardware</text>
+  <text x="230" y="290">processor, memory, disks, network card</text>
+  <path class="arrow" d="M300,70 L300,88"/>
+  <path class="arrow" d="M300,160 L300,178"/>
+  <path class="arrow" d="M300,240 L300,258"/>
+  <path d="M600,90 L612,90 L612,240 L600,240" fill="none" stroke="#b7791f" stroke-width="1.5"/>
+  <text class="strong" x="622" y="158">The distribution</text>
+  <text x="622" y="178">kernel + tools, for example</text>
+  <text class="code" x="622" y="198">Ubuntu  Debian  Fedora</text>
+  <text class="label" x="622" y="290">only the kernel talks</text>
+  <text class="label" x="622" y="308">to the hardware</text>
+</svg>

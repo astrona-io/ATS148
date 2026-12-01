@@ -1,0 +1,57 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-148-lab-010-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM. The image reference below is the only place to
+  # change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: history-command
+    description: "rerun-command.txt holds the cp command from the shell history that copied the flight log"
+    type: file
+    source: vm/validate-history-command.sh
+    points: 1
+  - name: rerun
+    description: "flight-log.txt in the workspace is a copy of /srv/telemetry/flight-log-2026-11-30.txt again"
+    type: file
+    source: vm/validate-rerun.sh
+    points: 1
+  - name: completion-copy
+    description: "telemetry-summary.txt is a copy of summary-2026-11-30.txt from the Canberra station folder"
+    type: file
+    source: vm/validate-completion-copy.sh
+    points: 1

@@ -1,0 +1,156 @@
+# Course manifest for ATS148 - Linux Fundamentals: Linux And The Shell (ATP028).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the Ubuntu manual pages.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS148
+  title: 'Linux Fundamentals: Linux And The Shell'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Linux And The Shell, the first domain
+    of Linux Fundamentals: what Linux is, how to use the terminal and the shell, and how to get help
+    from the system itself.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Linux And The Shell
+  description: 'Beginner reading, labs and knowledge checks for Linux And The Shell, the first domain
+    of Linux Fundamentals: what Linux is, how to use the terminal and the shell, and how to get help
+    from the system itself.'
+  status: alpha
+  content:
+  - type: reading
+    title: Linux And The Shell
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: What Is Linux?
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: The Kernel And The Distribution
+    path: sections/section-010/module-10/course-010-the-kernel-and-the-distribution.md
+  - type: reading
+    title: Where Linux Runs
+    path: sections/section-010/module-10/course-020-where-linux-runs.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: What Is Linux?'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: The Terminal And The Shell
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Terminal, Shell And Prompt
+    path: sections/section-010/module-20/course-010-the-terminal-and-the-shell.md
+  - type: reading
+    title: Commands, Options And Arguments
+    path: sections/section-010/module-20/course-020-commands-options-and-arguments.md
+  - type: reading
+    title: History And Tab Completion
+    path: sections/section-010/module-20/course-030-history-and-tab-completion.md
+  - type: reading
+    title: Re-run Commands From The Shell History — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Re-run Commands From The Shell History
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: shell-history
+    task_kind: build
+    learning_goals:
+    - Find a command in the bash history, run it again and copy a file with Tab completion.
+    tags:
+    - linux
+    - bash
+    - shell-history
+    - tab-completion
+    resources:
+    - name: bash
+      url: https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html
+  - type: reading
+    title: Re-run Commands From The Shell History — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: The Terminal And The Shell'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Getting Help
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Manual Pages
+    path: sections/section-010/module-30/course-010-manual-pages.md
+  - type: reading
+    title: Short Help And Searching
+    path: sections/section-010/module-30/course-020-short-help-and-searching.md
+  - type: reading
+    title: Find A Sort Option In The Built-In Help — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Find A Sort Option In The Built-In Help
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: man-pages
+    task_kind: investigate
+    learning_goals:
+    - Find a sort option and a command name with the built-in help only, and use the option to sort
+      a file.
+    tags:
+    - linux
+    - man-pages
+    - apropos
+    - sort
+    resources:
+    - name: man
+      url: https://manpages.ubuntu.com/manpages/noble/man1/man.1.html
+    - name: apropos
+      url: https://manpages.ubuntu.com/manpages/noble/man1/apropos.1.html
+    - name: sort
+      url: https://manpages.ubuntu.com/manpages/noble/man1/sort.1.html
+  - type: reading
+    title: Find A Sort Option In The Built-In Help — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Getting Help'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 10
+    pass_score: 70

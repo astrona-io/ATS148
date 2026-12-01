@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats148-010-02
+course_id: ATS148
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: The Terminal And The Shell
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats148-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell the terminal and the shell apart.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-terminal-and-the-shell.md
+  prompt: Which program reads the command line you type and starts the program you asked for?
+  options:
+  - id: a
+    text: The terminal
+    explanation: The terminal shows the text and reads the keys, but it does not understand commands.
+  - id: b
+    text: The shell, such as `bash`
+    explanation: Correct. The shell reads each line and runs it.
+  - id: c
+    text: The kernel
+    explanation: The kernel runs the program once the shell asks for it, but it does not read your typing.
+  - id: d
+    text: The package manager
+    explanation: The package manager installs software.
+  correct_option: b
+  explanation: The terminal moves text; the shell reads and runs the command.
+- id: ats148-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the shell prompt.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-terminal-and-the-shell.md
+  prompt: 'The prompt is `root@gateway:/etc#`. What does it tell you?'
+  options:
+  - id: a
+    text: User `root` on the computer `gateway`, in the folder `/etc`, with administrator rights.
+    explanation: Correct. The `#` at the end shows the administrator user.
+  - id: b
+    text: User `gateway` on the computer `root`, in the home folder.
+    explanation: The user comes before the `@`, and the folder is `/etc`.
+  - id: c
+    text: User `root` on the computer `gateway`, as a normal user.
+    explanation: A normal user gets a `$`, not a `#`.
+  - id: d
+    text: The `#` means the line is a comment and nothing runs.
+    explanation: In a prompt, `#` marks the administrator user, not a comment.
+  correct_option: a
+  explanation: The prompt shows user@computer:folder, then `$` for a normal user or `#` for `root`.
+- id: ats148-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check which shell is running.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-terminal-and-the-shell.md
+  prompt: You open a shell in a container and the up arrow does not bring back your last command. `echo $0` prints `sh`. What do you do?
+  options:
+  - id: a
+    text: Type `bash` to start `bash`, if the image has it.
+    explanation: Correct. `sh` has no history; `bash` has.
+  - id: b
+    text: Run `history --enable`.
+    explanation: '`sh` has no `history` command at all.'
+  - id: c
+    text: Restart the container.
+    explanation: A restart starts the same shell again.
+  - id: d
+    text: Press Tab twice.
+    explanation: '`sh` has no Tab completion either.'
+  correct_option: a
+  explanation: History and completion are features of `bash`. Start it by typing its name.
+- id: ats148-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Split a command into its name, options and arguments.
+  source_readings:
+  - sections/section-010/module-20/course-020-commands-options-and-arguments.md
+  prompt: In the command line `ls -l --all /var/log`, which part is an argument that is not an option?
+  options:
+  - id: a
+    text: '`ls`'
+    explanation: '`ls` is the command.'
+  - id: b
+    text: '`-l`'
+    explanation: '`-l` starts with a dash, so it is an option.'
+  - id: c
+    text: '`--all`'
+    explanation: '`--all` is a long option.'
+  - id: d
+    text: '`/var/log`'
+    explanation: Correct. It names the folder that `ls` works on.
+  correct_option: d
+  explanation: The first word is the command, words with `-` or `--` are options, and the rest are arguments.
+- id: ats148-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Combine short options.
+  source_readings:
+  - sections/section-010/module-20/course-020-commands-options-and-arguments.md
+  prompt: Which command does the same as `ls -l -a`?
+  options:
+  - id: a
+    text: '`ls -la`'
+    explanation: Correct. Short options can be joined behind one dash.
+  - id: b
+    text: '`ls-la`'
+    explanation: Without a space, the shell looks for a command named `ls-la`.
+  - id: c
+    text: '`ls --la`'
+    explanation: Two dashes start one long option, and `ls` has no option named `la`.
+  - id: d
+    text: '`LS -LA`'
+    explanation: Linux is case-sensitive, so `LS` is not `ls`.
+  correct_option: a
+  explanation: '`-la` is the same as `-l -a`.'
+- id: ats148-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the command not found message.
+  source_readings:
+  - sections/section-010/module-20/course-020-commands-options-and-arguments.md
+  prompt: 'You type `lss -l` and see `bash: lss: command not found`. What went wrong?'
+  options:
+  - id: a
+    text: The option `-l` does not exist.
+    explanation: No program ran, so no option was checked.
+  - id: b
+    text: The shell found no program named `lss`.
+    explanation: Correct. The command name is mistyped.
+  - id: c
+    text: The current folder is empty.
+    explanation: An empty folder gives no error.
+  - id: d
+    text: You need administrator rights.
+    explanation: A missing right gives a "Permission denied" message.
+  correct_option: b
+  explanation: '`command not found` comes from the shell when the command name matches no program.'
+- id: ats148-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Run an earlier command again from the history.
+  source_readings:
+  - sections/section-010/module-20/course-030-history-and-tab-completion.md
+  prompt: '`history` shows `  42  tar -czf backup.tar.gz notes`. Which command runs that line again?'
+  options:
+  - id: a
+    text: '`!!`'
+    explanation: '`!!` runs the last command, which is `history` here.'
+  - id: b
+    text: '`history 42`'
+    explanation: That lists the last 42 commands.
+  - id: c
+    text: '`!42`'
+    explanation: Correct. `!` and a number run that history entry.
+  - id: d
+    text: '`run 42`'
+    explanation: There is no such command.
+  correct_option: c
+  explanation: '`!<number>` runs the history entry with that number; `bash` prints it first.'
+- id: ats148-010-02-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use Tab completion.
+  source_readings:
+  - sections/section-010/module-20/course-030-history-and-tab-completion.md
+  prompt: You type `cd /var/l` and press Tab, but nothing appears. What does pressing Tab a second time do?
+  options:
+  - id: a
+    text: It lists every name that starts with `/var/l`, because more than one fits.
+    explanation: Correct. Two presses list all the names that fit.
+  - id: b
+    text: It runs the command.
+    explanation: Tab never runs a command; Enter does.
+  - id: c
+    text: It deletes the line.
+    explanation: Tab does not delete anything.
+  - id: d
+    text: It searches the history.
+    explanation: Ctrl+R searches the history.
+  correct_option: a
+  explanation: One Tab completes when one name fits; two Tabs list the names when several fit.
